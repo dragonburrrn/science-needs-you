@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конкурс — Науке нужен ты!</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0a0a0a;
+      --muted: #5e6470;
+      --accent: #0B68FE;
+      --line: #e9eef7;
+
+      /* шире контентная область */
+      --container: 1520px;
+
+      /* крупная типографика */
+      --fz-body: clamp(18px, 1.15vw, 30px);
+      --fz-small: clamp(16px, 0.95vw, 24px);
+      --fz-btn: clamp(18px, 1.05vw, 28px);
+      --fz-btn-small: clamp(16px, 0.95vw, 24px);
+      --fz-h1: clamp(52px, 6.6vw, 124px);
+      --fz-h2: clamp(34px, 3.4vw, 64px);
+      --fz-faq-q: clamp(24px, 1.7vw, 34px);
+      --fz-faq-a: clamp(18px, 1.2vw, 28px);
+      --fz-timeline-title: clamp(24px, 1.6vw, 36px);
+      --fz-timeline-date: clamp(20px, 1.25vw, 30px);
+      --fz-timeline-text: clamp(18px, 1.1vw, 28px);
+      --fz-marquee: clamp(22px, 2.1vw, 38px);
+      --fz-footer-note: clamp(14px, 0.9vw, 22px);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+@font-face {
+  font-family: "ALSGorizont MediumExpanded";
+  src: url("./fonts/ALSGorizont-MediumExpanded.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Golos Text Regular";
+  src: url("./fonts/Golos-Text_Regular.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+    body {
+      margin: 0;
+      font-family: "Golos Text Regular", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.35;
+      font-size: var(--fz-body);
+    }
+h1, h2, h3, h4, h5, h6,
+.section__title,
+.hero h1,
+.faq-question,
+.timeline-card p,
+.eyebrow {
+  font-family: "ALSGorizont MediumExpanded", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.hero p,
+.faq-answer,
+.program-note,
+.timeline-text,
+.footer-note,
+.timeline-date,
+.btn,
+.faq-trigger {
+  font-family: "Golos Text Regular", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-header__inner {
+      min-height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .logo {
+      width: 300px;
+      height: auto;
+    }
+
+    /* Buttons (скругление только у кнопок) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 76px;
+      padding: 0 32px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: var(--fz-btn);
+      border: 2px solid transparent;
+      transition: transform .18s ease, background-color .18s ease, color .18s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn--primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn--primary:hover { background: #095ce0; }
+
+    .btn--ghost {
+      background: #fff;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn--ghost:hover { background: #f4f8ff; }
+
+    .btn--small {
+      min-height: 62px;
+      padding: 0 26px;
+      font-size: var(--fz-btn-small);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 0;
+    }
+
+    .hero__card {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.06fr .94fr;
+      gap: clamp(20px, 3vw, 52px);
+      align-items: center;
+      min-height: calc(100svh - 108px); /* почти весь экран с учетом хедера */
+      padding: 24px 0 12px;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: clamp(20px, 1.15vw, 30px);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--accent);
+      padding: 0;
+      margin-bottom: 18px;
+      border: 0;
+      background: transparent;
+      border-radius: 0;
+    }
+
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: var(--fz-h1);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      font-weight: 900;
+      max-width: 11ch;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(20px, 1.35vw, 34px);
+      line-height: 1.28;
+      max-width: 34ch;
+      white-space: pre-line;
+    }
+
+    .hero__actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Геометрия без рамки */
+    .hero-art {
+      position: relative;
+      min-height: 620px;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      overflow: visible;
+    }
+
+    /* мягкие пятна на фоне */
+    .hero-art::before,
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .hero-art::before {
+      width: 520px;
+      height: 520px;
+      right: 8%;
+      top: 8%;
+      background: radial-gradient(circle, rgba(11,104,254,.09), transparent 68%);
+      filter: blur(8px);
+    }
+
+    .hero-art::after {
+      width: 380px;
+      height: 380px;
+      left: 12%;
+      bottom: 4%;
+      background: radial-gradient(circle, rgba(59,130,255,.08), transparent 70%);
+      filter: blur(8px);
+    }
+
+    .shape {
+      position: absolute;
+      opacity: 0.96;
+      animation: float 8s ease-in-out infinite;
+      filter: none;
+    }
+
+    .shape--circle {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0B68FE, #60a5fa);
+      top: 8%;
+      left: 8%;
+      animation-delay: -1.5s;
+    }
+
+    .shape--ring {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 24px solid rgba(11,104,254,.92);
+      top: 36%;
+      left: 36%;
+      background: transparent;
+      animation-delay: -4s;
+    }
+
+    .shape--triangle {
+      width: 0;
+      height: 0;
+      border-left: 110px solid transparent;
+      border-right: 110px solid transparent;
+      border-bottom: 190px solid #9dc8ff;
+      top: 10%;
+      right: 4%;
+      transform: rotate(12deg);
+      animation-delay: -2.5s;
+    }
+
+    .shape--square {
+      width: 170px;
+      height: 170px;
+      border-radius: 0;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      bottom: 10%;
+      left: 14%;
+      transform: rotate(22deg);
+      animation-delay: -3s;
+    }
+
+    .shape--pill {
+      width: 260px;
+      height: 78px;
+      border-radius: 999px; /* декоративная форма */
+      background: linear-gradient(135deg, #0b68fe, #3b82ff);
+      bottom: 12%;
+      right: 6%;
+      transform: rotate(-18deg);
+      animation-delay: -5s;
+    }
+
+    .shape--dot-grid {
+      width: 260px;
+      height: 170px;
+      top: 58%;
+      right: 36%;
+      background-image: radial-gradient(#0B68FE 2px, transparent 2px);
+      background-size: 18px 18px;
+      background-position: center;
+      opacity: 0.4;
+      animation: pulse 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.32; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Sections */
+    .section {
+      padding: 26px 0;
+    }
+
+    .section__title {
+      margin: 0 0 18px;
+      font-size: var(--fz-h2);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    /* Accordion */
+    .faq-wrap {
+      margin-top: 8px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      overflow: visible;
+      border-radius: 0;
+    }
+
+    .faq-item + .faq-item {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      border: 0;
+      background: #fff;
+      padding: 22px 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      border-radius: 0;
+    }
+
+    .faq-trigger:hover {
+      background: transparent;
+    }
+
+    .faq-question {
+      font-weight: 700;
+      font-size: var(--fz-faq-q);
+      line-height: 1.15;
+    }
+
+    /* Кнопка + по центру и круглая */
+    .faq-icon {
+      width: 54px;
+      height: 54px;
+      border: 1px solid #d9e4f8;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0; /* скрываем текстовый '+' */
+      line-height: 0;
+      transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #fff;
+      position: relative;
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      transform: translate(-50%, -50%);
+    }
+
+    .faq-icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+      background: #eef5ff;
+      border-color: #cfe0ff;
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .25s ease;
+      border-radius: 0;
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel__inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding: 0 0 22px 0;
+      color: #2a3344;
+      font-size: var(--fz-faq-a);
+      line-height: 1.38;
+      white-space: pre-line;
+    }
+
+    .faq-answer a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .program-note {
+      margin-top: 20px;
+      margin-bottom: 72px; /* увеличен отступ до блока сроков */
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #1f2a3d;
+      border-radius: 0;
+      font-size: var(--fz-body);
+      line-height: 1.35;
+    }
+
+    .program-note a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Timeline */
+    #about-institute {
+      padding-top: 12px;
+      padding-bottom: 72px; /* увеличен отступ до бегущей строки */
+    }
+
+    /* секция с бегущей строкой после сроков */
+    #about-institute + .section {
+      padding-top: 28px;
+    }
+
+    .timeline-card {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .timeline-card p {
+      margin: 0 0 18px;
+      font-weight: 800;
+      font-size: var(--fz-timeline-title);
+      line-height: 1.15;
+    }
+
+    .timeline-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+    }
+
+    .timeline-list li {
+      padding: 18px 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .timeline-list li + li {
+      border-top: 1px solid var(--line);
+    }
+
+    .timeline-date {
+      display: block;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+      line-height: 1.2;
+      font-size: var(--fz-timeline-date);
+    }
+
+    .timeline-text {
+      color: #253042;
+      line-height: 1.35;
+      font-size: var(--fz-timeline-text);
+    }
+
+    /* Marquee */
+    .marquee {
+      margin: 20px 0 10px;
+      background: linear-gradient(90deg, #0B68FE, #2f80ff, #0B68FE);
+      color: #fff;
+      overflow: hidden;
+      border-radius: 0;
+      border: 0;
+    }
+
+    .marquee__track {
+      display: flex;
+      width: max-content;
+      animation: marquee 18s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee__content {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      padding: 20px 0;
+      white-space: nowrap;
+      font-weight: 800;
+      letter-spacing: .02em;
+      font-size: var(--fz-marquee);
+      line-height: 1.1;
+    }
+
+    /* Убрали точку-разделитель */
+    .marquee__content span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      padding-inline: 30px;
+    }
+
+    .marquee__content span::before {
+      content: none;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* Footer / social */
+    .footer {
+      padding: 20px 0 36px;
+    }
+
+    .socials {
+      display: flex;
+      align-items: center;
+      justify-content: center; /* по центру экрана */
+      gap: 16px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .social-link {
+      width: 68px;
+      height: 68px;
+      border: 1px solid #d9e4f8;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      transition: transform .18s ease, background-color .18s ease;
+      border-radius: 50%; /* круглые */
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      background: #f5f9ff;
+    }
+
+    .social-link svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: var(--fz-footer-note);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .hero__grid {
+        grid-template-columns: 1fr;
+        min-height: calc(100svh - 108px);
+        align-content: center;
+      }
+
+      .hero h1 {
+        max-width: none;
+      }
+
+      /* геометрия скрывается */
+      .hero-art {
+        display: none;
+      }
+
+      .hero p {
+        max-width: 40ch;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        /* мобильная версия — крупно, но без поломки layout */
+        --fz-body: 18px;
+        --fz-small: 14px;
+        --fz-btn: 18px;
+        --fz-btn-small: 16px;
+        --fz-h1: clamp(40px, 11vw, 68px);
+        --fz-h2: clamp(28px, 7vw, 42px);
+        --fz-faq-q: clamp(20px, 5.7vw, 28px);
+        --fz-faq-a: clamp(16px, 4.3vw, 20px);
+        --fz-timeline-title: clamp(20px, 5.2vw, 28px);
+        --fz-timeline-date: clamp(18px, 4.9vw, 24px);
+        --fz-timeline-text: clamp(16px, 4.4vw, 20px);
+        --fz-marquee: clamp(18px, 5.4vw, 24px);
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 20px));
+      }
+
+      .site-header__inner {
+        min-height: 84px;
+      }
+
+      .logo-placeholder {
+        width: 150px;
+        height: 46px;
+        font-size: 12px;
+      }
+
+      .btn {
+        min-height: 60px;
+        padding: 0 20px;
+      }
+
+      .btn--small {
+        min-height: 52px;
+        padding: 0 16px;
+      }
+
+      .hero__grid {
+        min-height: calc(100svh - 84px);
+        padding: 18px 0 8px;
+      }
+
+      .hero p {
+        max-width: none;
+      }
+
+      .hero__actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .faq-trigger {
+        padding: 18px 0;
+      }
+
+      .faq-icon {
+        width: 44px;
+        height: 44px;
+      }
+
+      .faq-icon::before,
+      .faq-icon::after {
+        width: 18px;
+        height: 2px;
+      }
+
+      .faq-answer {
+        padding: 0 0 18px 0;
+      }
+
+      .program-note {
+        margin-bottom: 40px;
+      }
+
+      #about-institute {
+        padding-bottom: 40px;
+      }
+
+      #about-institute + .section {
+        padding-top: 12px;
+      }
+
+      .social-link {
+        width: 58px;
+        height: 58px;
+      }
+
+      .social-link svg {
+        width: 26px;
+        height: 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .shape, .marquee__track { animation: none !important; }
+      .btn, .social-link, .faq-icon { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#" class="logo-wrap" aria-label="На главную">
+        <!-- Замените на ваш <img src="..."> -->
+        <img class="logo" src="img/лого.png" alt="logo">
+      </a>
+
+      <!-- Вставьте свою ссылку -->
+      <a href="https://abit.itmo.ru/master" class="btn btn--primary btn--small">сайт абитуриента</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__card">
+          <div class="hero__grid">
+            <div>
+              <div class="eyebrow">конкурс</div>
+
+              <h1>НАУКЕ НУЖЕН ТЫ!</h1>
+
+              <p>Возможность заявить о себе из любой точки мира и рассказать о своих научных идеях и учебных достижениях <br>
+Главный приз конкурса – поступление в магистратуру Института перспективных систем передачи данных без вступительных</p>
+
+              <div class="hero__actions">
+                <a href="https://forms.gle/ShDU9NGPumAc381J8" class="btn btn--primary">участвовать</a>
+                <a href="https://itmo.ru/ru/viewfaculty/117/institut_perspektivnyh_sistem_peredachi_dannyh.htm" class="btn btn--ghost">об институте</a>
+              </div>
+            </div>
+
+            <!-- Геометрия справа, без рамки -->
+            <div class="hero-art" aria-hidden="true">
+              <div class="shape shape--circle"></div>
+              <div class="shape shape--ring"></div>
+              <div class="shape shape--triangle"></div>
+              <div class="shape shape--square"></div>
+              <div class="shape shape--pill"></div>
+              <div class="shape shape--dot-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <h2 class="section__title">Ответы на вопросы</h2>
+
+        <div class="faq-wrap" id="faqAccordion">
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span class="faq-question">Кто может участвовать в конкурсе</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <div class="faq-panel__inner">
+                <div class="faq-answer">Студенты и выпускники бакалавриата</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span class="faq-question">Что нужно для участия</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <div class="faq-panel__inner">
+                <div class="faq-answer">Если кратко: ваше резюме в свободной форме, описание проекта или идеи проекта, презентация проекта или идеи проекта конкурсной комиссии (онлайн).
+
+Если подробнее: заполнить форму, для которой нужно подготовить два текстовых файла (один - это резюме, второй - это описание проекта).
+Шаблон для описания проекта доступен по ссылке: <a href="https://drive.google.com/drive/folders/1Ps7LqVbAzu4DNum-FeSRd0psnZqN6UnJ?usp=sharing" target="_blank" rel="noopener noreferrer">https://drive.google.com/drive/folders/1Ps7LqVbAzu4DNum-FeSRd0psnZqN6UnJ?usp=sharing</a>
+Ссылка на форму: <a href="https://forms.gle/ShDU9NGPumAc381J8" target="_blank" rel="noopener noreferrer">https://forms.gle/ShDU9NGPumAc381J8</a>
+
+После заполнения и отправки формы с вами свяжется куратор, чтобы согласовать дату онлайн-собеседования с конкурсной комиссией, на которой пройдет защита вашего проекта. Собеседования проводятся до 15 августа.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span class="faq-question">Какой проект или идею можно представить на конкурс?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <div class="faq-panel__inner">
+                <div class="faq-answer">На конкурс можно представить:
+прикладной проект (или идею) – реализация инженерной задачи;
+исследовательский проект (или идею) – прикладное научное исследование;
+ВКР – инженерный или исследовательский проект, представленный как выпускная квалификационная работа в бакалавриате.
+
+Шаблон для описания проекта доступен по ссылке: <a href="https://drive.google.com/drive/folders/1Ps7LqVbAzu4DNum-FeSRd0psnZqN6UnJ?usp=sharing" target="_blank" rel="noopener noreferrer">https://drive.google.com/drive/folders/1Ps7LqVbAzu4DNum-FeSRd0psnZqN6UnJ?usp=sharing</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span class="faq-question">Что если я не живу в Петербурге, но хочу участвовать?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <div class="faq-panel__inner">
+                <div class="faq-answer">Конкурс проходит онлайн, поэтому присоединиться можно из любой точки мира. При успешном прохождении конкурса есть шанс переехать на время обучения в Петербург :)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span class="faq-question">Как оставить заявку на участие</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <div class="faq-panel__inner">
+                <div class="faq-answer">Заявки и документы принимаются по ссылке: <a href="https://forms.gle/ShDU9NGPumAc381J8" target="_blank" rel="noopener noreferrer">https://forms.gle/ShDU9NGPumAc381J8</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="program-note">
+          Конкурс проводится по тематикам, соответствующим программе
+          <a href="https://abit.itmo.ru/program/master/data_transmission" target="_blank" rel="noopener noreferrer">Функциональные материалы и системы передачи данных на базе лазерных и синхротронных технологий</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section" id="about-institute">
+      <div class="container">
+        <div class="timeline-card">
+          <p>Сроки и этапы проведения конкурса:</p>
+
+          <ul class="timeline-list">
+            <li>
+              <span class="timeline-date">3 февраля 2025 – 13 августа 2025 г.</span>
+              <div class="timeline-text">прием заявок</div>
+            </li>
+            <li>
+              <span class="timeline-date">10 февраля 2025 – 15 августа 2025 г.</span>
+              <div class="timeline-text">проведение собеседований</div>
+            </li>
+            <li>
+              <span class="timeline-date">18 августа 2025 г.</span>
+              <div class="timeline-text">публикация итогового списка победителей на официальных ресурсах Университета ИТМО</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="section" aria-label="Важное сообщение">
+      <div class="container">
+        <div class="marquee" role="status" aria-live="polite">
+          <div class="marquee__track">
+            <div class="marquee__content">
+              <span>Регистрация открыта до 13 августа</span>
+              <span>Регистрация открыта до 13 августа</span>
+              <span>Регистрация открыта до 13 августа</span>
+              <span>Регистрация открыта до 13 августа</span>
+            </div>
+            <div class="marquee__content" aria-hidden="true">
+              <span>Регистрация открыта до 13 августа</span>
+              <span>Регистрация открыта до 13 августа</span>
+              <span>Регистрация открыта до 13 августа</span>
+              <span>Регистрация открыта до 13 августа</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER / SOCIALS -->
+  <footer class="footer">
+    <div class="container">
+      <div class="socials" aria-label="Социальные сети">
+        <!-- Telegram -->
+        <a class="social-link" href="https://t.me/adts_itmo" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.944 4.327c.16-.703-.54-1.28-1.204-.99L2.96 10.29c-.73.285-.696 1.33.05 1.566l4.098 1.3 1.56 4.992c.229.731 1.168.84 1.55.18l2.272-3.91 4.53 3.336c.556.41 1.35.11 1.507-.57l3.417-14.857ZM8.245 12.68l8.909-5.57c.16-.1.325.12.188.25l-7.36 7.003a.62.62 0 0 0-.17.286l-.5 2.73-.979-3.133a.62.62 0 0 0-.41-.412L8.245 12.68Z"/>
+          </svg>
+        </a>
+
+        <!-- VK -->
+        <a class="social-link" href="https://vk.com/ipspditmo" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.785 17.47h1.43s.432-.048.654-.29c.205-.223.198-.64.198-.64s-.028-1.955.886-2.242c.9-.282 2.055 1.89 3.281 2.725.927.631 1.631.493 1.631.493l3.276-.046s1.713-.106.9-1.455c-.067-.111-.48-1.012-2.47-2.87-2.083-1.945-1.804-1.63.706-4.974 1.53-2.039 2.141-3.284 1.95-3.817-.183-.509-1.31-.375-1.31-.375l-3.69.023s-.274-.037-.477.084c-.2.119-.33.396-.33.396s-.585 1.557-1.364 2.882c-1.643 2.797-2.3 2.946-2.568 2.772-.622-.403-.467-1.62-.467-2.484 0-2.698.409-3.823-.796-4.114-.4-.097-.695-.16-1.718-.17-1.313-.014-2.423.004-3.05.31-.418.204-.74.658-.543.684.244.032.796.146 1.087.545.376.514.362 1.667.362 1.667s.214 3.176-.5 3.57c-.49.27-1.164-.28-2.61-2.823-.74-1.301-1.298-2.741-1.298-2.741s-.107-.263-.3-.404c-.234-.17-.56-.223-.56-.223l-3.505.023s-.526.015-.718.244c-.171.204-.014.627-.014.627s2.744 6.42 5.85 9.655c2.85 2.967 6.087 2.773 6.087 2.773Z"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Accordion
+    (function () {
+      const accordion = document.getElementById("faqAccordion");
+      if (!accordion) return;
+
+      const items = accordion.querySelectorAll(".faq-item");
+
+      items.forEach((item) => {
+        const trigger = item.querySelector(".faq-trigger");
+        const panel = item.querySelector(".faq-panel");
+
+        trigger.addEventListener("click", () => {
+          const isOpen = item.classList.contains("is-open");
+
+          item.classList.toggle("is-open", !isOpen);
+          trigger.setAttribute("aria-expanded", String(!isOpen));
+          panel.hidden = isOpen;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
